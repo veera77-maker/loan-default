@@ -1,0 +1,30 @@
+{
+  "task": "M6",
+  "gate": "demo",
+  "kind": "command",
+  "attempt": "725e051b-ae2e-4b6d-84cc-79a0e36316e1",
+  "command": "python -m loan_default.report --all --verify-seed",
+  "started_at": "2026-11-28T01:00:04.851Z",
+  "observed_at": "2026-11-28T01:00:08.799Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "stage prepare   : ok (seed=42 rows=20000)\r\nstage threshold  : standard         best=0.03 cost=3034000\r\nstage threshold  : class-weighted   best=0.5 cost=2866000\r\nstage verify-seed: identical\r\nreport=reports/report.md\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+  "before_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+  "config_hash": "958284c3fa654749b6eb37c3ff625f0f25970ae36d30a7b1bc79abdc8c163591",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "3785d02593017559d9b54da1b2adbcaeee1d10cd16800839e9fb62de288c3ec5"
+}

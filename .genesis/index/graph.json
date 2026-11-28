@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 2,
+  "project": "Loan default",
+  "revision": null,
+  "sourceHash": "2447175b25c454ec897502625f78e7c88f6e7296a6371298522ea951dfded15d",
+  "provenance": {
+    "tool": "genesis-graphizer",
+    "method": "static-analysis",
+    "confidenceScale": "0..1"
+  },
+  "nodes": [
+    {
+      "id": "file:loan_default/__init__.py",
+      "type": "file",
+      "label": "loan_default/__init__.py",
+      "path": "loan_default/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "eb36a362f5c5e835383f0e5977a9479263b8b4c86fbe48dbc2768ba789286ad4"
+    },
+    {
+      "id": "file:loan_default/calibration.py",
+      "type": "file",
+      "label": "loan_default/calibration.py",
+      "path": "loan_default/calibration.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "0858ca54da59e1fb2164dc31f3997152f3876f65c389fbbfbeb9f5cd31eeca48"
+    },
+    {
+      "id": "file:loan_default/data.py",
+      "type": "file",
+      "label": "loan_default/data.py",
+      "path": "loan_default/data.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "db458c3c8b6c7f906432dc7887a6691e1780fc345b14574d2ea40f642f36be12"
+    },
+    {
+      "id": "file:loan_default/evaluate.py",
+      "type": "file",
+      "label": "loan_default/evaluate.py",
+      "path": "loan_default/evaluate.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "438d9534c85dc13463b5ac6132b75903d5bfcb2a61cb3d14baa0accb98596e3f"
+    },
+    {
+      "id": "file:loan_default/report.py",
+      "type": "file",
+      "label": "loan_default/report.py",
+      "path": "loan_default/report.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "3f5b07c7a9346fc084ca5c32d880c04166012d766e0bfacc2ee977389610d8b2"
+    },
+    {
+      "id": "file:loan_default/threshold.py",
+      "type": "file",
+      "label": "loan_default/threshold.py",
+      "path": "loan_default/threshold.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "108a1dfbbbb70f1c330e402a00d69b3388c44187ab60aefc8cc8aecef0177fae"
+    },
+    {
+      "id": "file:loan_default/train.py",
+      "type": "file",
+      "label": "loan_default/train.py",
+      "path": "loan_default/train.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "a42ed96ed273bbed580e95e49cce2c2a0d28204b93e5b421abec67826e535c0a"
+    }
+  ],
+  "edges": [],
+  "warnings": [
+    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+  ],
+  "stats": {
+    "unresolvedCalls": 0
+  }
+}

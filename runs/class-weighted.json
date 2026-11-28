@@ -1,0 +1,8 @@
+{
+  "variant": "class-weighted",
+  "seed": 42,
+  "class_weight": "balanced",
+  "train_log_loss": 0.410241,
+  "n_iter": 17,
+  "train_rows": 12000
+}

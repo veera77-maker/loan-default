@@ -1,0 +1,99 @@
+{
+  "split": "val",
+  "results": [
+    {
+      "variant": "standard",
+      "brier": 0.024734,
+      "ece": 0.005005,
+      "bins": [
+        {
+          "mean_predicted": 0.0013,
+          "observed_rate": 0.005
+        },
+        {
+          "mean_predicted": 0.0025,
+          "observed_rate": 0.0075
+        },
+        {
+          "mean_predicted": 0.0037,
+          "observed_rate": 0.0125
+        },
+        {
+          "mean_predicted": 0.0051,
+          "observed_rate": 0.0125
+        },
+        {
+          "mean_predicted": 0.0069,
+          "observed_rate": 0.0075
+        },
+        {
+          "mean_predicted": 0.0093,
+          "observed_rate": 0.0075
+        },
+        {
+          "mean_predicted": 0.0128,
+          "observed_rate": 0.015
+        },
+        {
+          "mean_predicted": 0.0201,
+          "observed_rate": 0.0175
+        },
+        {
+          "mean_predicted": 0.0397,
+          "observed_rate": 0.0375
+        },
+        {
+          "mean_predicted": 0.1984,
+          "observed_rate": 0.1825
+        }
+      ]
+    },
+    {
+      "variant": "class-weighted",
+      "brier": 0.126883,
+      "ece": 0.251672,
+      "bins": [
+        {
+          "mean_predicted": 0.0393,
+          "observed_rate": 0.005
+        },
+        {
+          "mean_predicted": 0.0725,
+          "observed_rate": 0.01
+        },
+        {
+          "mean_predicted": 0.1052,
+          "observed_rate": 0.01
+        },
+        {
+          "mean_predicted": 0.1391,
+          "observed_rate": 0.015
+        },
+        {
+          "mean_predicted": 0.1784,
+          "observed_rate": 0.005
+        },
+        {
+          "mean_predicted": 0.2256,
+          "observed_rate": 0.005
+        },
+        {
+          "mean_predicted": 0.2874,
+          "observed_rate": 0.015
+        },
+        {
+          "mean_predicted": 0.3845,
+          "observed_rate": 0.0175
+        },
+        {
+          "mean_predicted": 0.5575,
+          "observed_rate": 0.045
+        },
+        {
+          "mean_predicted": 0.8339,
+          "observed_rate": 0.1775
+        }
+      ]
+    }
+  ]
+}

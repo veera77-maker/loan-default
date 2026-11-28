@@ -1,0 +1,30 @@
+{
+  "task": "M5",
+  "gate": "demo",
+  "kind": "command",
+  "attempt": "52b21289-32d6-4711-a59d-df47fcdc9d52",
+  "command": "python -m loan_default.calibration --split val --report reports/calibration.md",
+  "started_at": "2026-11-28T00:53:38.317Z",
+  "observed_at": "2026-11-28T00:53:41.262Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "standard         brier=0.024734 ece=0.005005 bins=10\r\nclass-weighted   brier=0.126883 ece=0.251672 bins=10\r\nreport=reports/calibration.md split=val\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "8cbfbce31e8eff1a8dfa70a81b98a05956c616646cb72071d351058724fba506",
+  "before_hash": "8cbfbce31e8eff1a8dfa70a81b98a05956c616646cb72071d351058724fba506",
+  "config_hash": "084c81a20b570159370cb282f43aee0a740e52efed1ec9f035221f987cd97426",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "7902184362b62eb5b7c3ec4818ee65d420a5d4aa1b1fc96a1f34540002ea5dc4"
+}

@@ -1,0 +1,15 @@
+{
+  "task": "M4",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "74ba5d1b-a4fe-433f-9fea-a97e0a8aa7eb",
+  "reviewer": "ses_de07f6fedffeIqsvZ9sSyOd2Nc",
+  "scope": "full M4: demo gate, independent 99-point cost sweep recompute, test-split leak audit, cost-matrix and test refusals",
+  "open": [],
+  "reason": "L4 verifier session independently recomputed all 99 grid points per variant (exact match), audit-traced file opens (val only), confirmed refusals exit 3/4 and that 0.5 won class-weighted purely on cost",
+  "observed_at": "2026-11-28T00:20:41.481Z",
+  "source_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+  "config_hash": "3ee2a1eca65cc90da077819460c90e19576a3c5111f8d4fc01c7a980f1c13675",
+  "reviewed_proofs": "4122333206040ca7a09430c46b296a646a83a152caad983f82caec23245d2b73",
+  "hash": "5d14d9eda57176119a9a9e050bc2f0ff2c1e4f96c1b20f36925aa351b533cf7d"
+}

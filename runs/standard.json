@@ -1,0 +1,8 @@
+{
+  "variant": "standard",
+  "seed": 42,
+  "class_weight": null,
+  "train_log_loss": 0.094722,
+  "n_iter": 19,
+  "train_rows": 12000
+}

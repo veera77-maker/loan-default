@@ -1,0 +1,30 @@
+{
+  "task": "M2",
+  "gate": "demo",
+  "kind": "command",
+  "attempt": "e13ee90d-9bfc-4df7-bee3-101069321f8d",
+  "command": "python -m loan_default.train --variants standard class-weighted --seed 42",
+  "started_at": "2026-11-28T00:04:59.321Z",
+  "observed_at": "2026-11-28T00:05:02.208Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "train_rows=12000 positives=365 seed=42\r\nstandard: seed=42 class_weight=None train_log_loss=0.094722 n_iter=19\r\nclass-weighted: seed=42 class_weight=balanced train_log_loss=0.410241 n_iter=17\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "4e2840b2f62ec66e70bebf431c430d51c5eea82e24c5b0356bbb4bdc91d96ff2",
+  "before_hash": "4e2840b2f62ec66e70bebf431c430d51c5eea82e24c5b0356bbb4bdc91d96ff2",
+  "config_hash": "510953cb296b67c4df219061c1c9b4c9ea17ff1aeb2a8af945027084bc79cfac",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "e7a4a6e33ede6e676d1c0a5b8d24228f86aa2cabbee202285092464682fcc509"
+}

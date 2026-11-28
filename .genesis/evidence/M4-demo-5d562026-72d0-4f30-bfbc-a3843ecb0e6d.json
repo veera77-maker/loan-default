@@ -1,0 +1,30 @@
+{
+  "task": "M4",
+  "gate": "demo",
+  "kind": "command",
+  "attempt": "5d562026-72d0-4f30-bfbc-a3843ecb0e6d",
+  "command": "python -m loan_default.threshold --split val --fp-cost 2000 --fn-cost 50000 --select",
+  "started_at": "2026-11-28T00:18:34.299Z",
+  "observed_at": "2026-11-28T00:18:37.606Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "standard         threshold=0.03   fp=642   fn=35    total_cost=3034000\r\nclass-weighted   threshold=0.5    fp=608   fn=33    total_cost=2866000\r\nsplit=val rows=4000 positives=122 grid=0.01..0.99 fp_cost=2000 fn_cost=50000\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+  "before_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+  "config_hash": "3ee2a1eca65cc90da077819460c90e19576a3c5111f8d4fc01c7a980f1c13675",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "307a9e675a7a34910443e158ddf171cfab7d47dfe86bfd76584dea6db23fbc59"
+}

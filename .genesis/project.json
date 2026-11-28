@@ -1,0 +1,1043 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "Loan default",
+    "mode": "init",
+    "profile": "prototype",
+    "objective": "Build a loan default prediction model for a fintech lender: train a Logistic Regression baseline with standard binary cross-entropy (log loss); evaluate class imbalance and compare standard vs class-weighted training; report precision, recall, average precision and Brier score; select the operating threshold on validation data only using the real cost matrix (false positive Rs 2,000, false negative Rs 50,000) to minimize total expected business cost; calculate total expected cost per candidate threshold; report probability calibration separately because class weighting may distort it; deliver a comparison table and a clear recommendation. Never select a threshold on the test set. Never assume 0.5 is correct.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-11-26T23:32:05.874Z",
+    "updated_at": "2026-11-28T01:08:21.023Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "verify",
+    "status": "ready",
+    "active_task": null,
+    "blocker": null,
+    "next_action": "Review completed work and choose the next bounded outcome."
+  },
+  "commands": {},
+  "workflow": {
+    "type": "new-product",
+    "started_at": "2026-11-26T23:32:05.875Z",
+    "spec_check": {
+      "at": "2026-11-26T23:36:14.782Z",
+      "source_hash": "f09b499843ce43f35b443a40d82dfa69a7c72e68a6276d5c599ac7d70f2f6bde",
+      "requirements": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "FR-1",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4"
+      ]
+    },
+    "plan_check": {
+      "at": "2026-11-26T23:44:25.418Z",
+      "source_hash": "436acad157b5a6c96cb71f4597848b45f60d7011988155fbb45b2163a0d1d062"
+    },
+    "plan_approval": {
+      "human": "Veera",
+      "reason": "Six milestones each with one executable demo gate; cost-matrix thresholding covered by M4, reproducibility by M6.",
+      "at": "2026-11-26T23:46:22.528Z",
+      "source_hash": "436acad157b5a6c96cb71f4597848b45f60d7011988155fbb45b2163a0d1d062"
+    }
+  },
+  "artifacts": [
+    {
+      "id": "SPEC-1",
+      "type": "specification",
+      "path": "SPEC.md",
+      "status": "approved",
+      "requirements": [
+        "AC-1",
+        "AC-2",
+        "AC-3",
+        "FR-1",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4"
+      ],
+      "source_hash": "f09b499843ce43f35b443a40d82dfa69a7c72e68a6276d5c599ac7d70f2f6bde",
+      "approval": {
+        "human": "Veera",
+        "reason": "Cost-sensitive thresholding baseline approved against the business cost matrix (FP Rs 2,000 / FN Rs 50,000).",
+        "at": "2026-11-26T23:39:42.116Z",
+        "source_hash": "f09b499843ce43f35b443a40d82dfa69a7c72e68a6276d5c599ac7d70f2f6bde"
+      }
+    }
+  ],
+  "assumptions": [],
+  "invariants": [
+    {
+      "id": "INVARIANT-4e9698cb",
+      "text": "Threshold selection never touches the test set: test data is loaded only after the operating threshold is frozen on validation.",
+      "source": "user brief",
+      "recorded_at": "2026-11-26T23:35:27.404Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "INVARIANT-03bba9a8",
+      "text": "Cost math is defined once (FP=Rs 2,000, FN=Rs 50,000) in a single cost module imported everywhere; no inline cost constants elsewhere.",
+      "source": "user brief",
+      "recorded_at": "2026-11-26T23:35:28.781Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "INVARIANT-da1c17e6",
+      "text": "Every training run is reproducible: fixed random seed and logged class_weight setting; a run without both is invalid evidence.",
+      "source": "derived from user brief item 2/6",
+      "recorded_at": "2026-11-26T23:35:30.177Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "decisions": [],
+  "knowledge": [
+    {
+      "id": "KNOWLEDGE-b934023d",
+      "title": "G0 diagnostic - cognitive job",
+      "text": "Scope: new greenfield repo. AI components: yes - the deliverable is a Logistic Regression model (plus agent-authored code). Distributed: no, single-machine training/evaluation. Trust boundary: borrower PII and financial data stay local; the repository is the boundary. Current phase: discovery then build. Cognitive job: cost-sensitive binary classification under class imbalance - train an LR baseline with standard log loss, compare standard vs class-weighted training, evaluate precision/recall/average precision/Brier, select the operating threshold on validation data against the real cost matrix (FP=Rs 2,000, FN=Rs 50,000) to minimize total expected business cost, report calibration separately, and present a comparison table with a clear recommendation.",
+      "source": "user G0 interview 2026-11-27",
+      "tags": [],
+      "recorded_at": "2026-11-26T23:35:26.200Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-d0cf65b6",
+      "title": "G3 wiki pointers (agentic-swe-kit concept pages)",
+      "text": "Project touches these agentic-swe-kit wiki concepts: wiki/pragmatic-programmer/concepts/Ruthless-Testing.md (prove every claim with a runnable test); wiki/pragmatic-programmer/concepts/Code-Thats-Easy-to-Test.md (design eval code for testability); wiki/pragmatic-programmer/concepts/Great-Expectations.md (assertions as spec); wiki/pragmatic-programmer/concepts/Orthogonality.md (training vs evaluation vs reporting stay decoupled); wiki/clean-architecture/concepts/Business-Rules.md (cost matrix is a business rule, not a framework detail); wiki/designing-data-intensive-applications/concepts/OLTP-vs-OLAP-and-Columnar-Storage.md (dataset splits and metrics tables).",
+      "source": "agentic-swe-kit wiki",
+      "tags": [],
+      "recorded_at": "2026-11-26T23:35:31.447Z",
+      "paths": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "SPEC-1",
+      "outcome": "Produce an approved, implementation-ready product specification",
+      "state": "done",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "SPEC.md"
+      ],
+      "dependencies": [],
+      "requirements": [],
+      "gates": [
+        {
+          "id": "independent-review",
+          "command": "",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "human": "Veera",
+            "reason": "Cost-sensitive thresholding baseline approved against the business cost matrix (FP Rs 2,000 / FN Rs 50,000).",
+            "source_hash": "a193ec3c807ce7f7ec9417be9dc6b91f36d4be2de9ff7a7b110151cc1dbfae06",
+            "observed_at": "2026-11-26T23:39:42.116Z"
+          },
+          "kind": "review"
+        }
+      ],
+      "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:32:05.875Z",
+      "updated_at": "2026-11-26T23:39:42.116Z"
+    },
+    {
+      "id": "M1",
+      "outcome": "Deterministic dataset foundation: synthetic loan data generated with seed 42 and stratified 60/20/20 train/val/test splits written to disk; class rate and split sizes printed",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [],
+      "requirements": [
+        "NFR-1",
+        "NFR-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "demo",
+          "kind": "command",
+          "command": "python -m loan_default.data prepare --seed 42",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M1-demo-3f4c1b5a-74e8-41bc-87e1-314d110b2f88.json",
+            "hash": "be5937c8de040d7ca69b53ba03443c0ee4ab00bcb7cbdf94a3088e89e298cc18",
+            "source_hash": "a3abfde473240c7138dcc3099104107bba9569f9cb47d36f0370cbb1aa2f296d",
+            "config_hash": "fc9ec43c7abb547f8943cb6672132afcaf41af758529ed69c9750ff5e47a77ed",
+            "observed_at": "2026-11-27T23:52:08.988Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:42:01.793Z",
+      "updated_at": "2026-11-27T23:52:28.315Z",
+      "base_manifest": {
+        "SPEC.md": "64804267db34894e86c4892d21579ab2c9624fceec37db7008e1483819ac444e"
+      }
+    },
+    {
+      "id": "M2",
+      "outcome": "Baseline training: Logistic Regression trained in two variants (standard log-loss and class-weighted), seed and class_weight logged for each run",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "M1"
+      ],
+      "requirements": [
+        "FR-1",
+        "FR-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "demo",
+          "kind": "command",
+          "command": "python -m loan_default.train --variants standard class-weighted --seed 42",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M2-demo-e13ee90d-9bfc-4df7-bee3-101069321f8d.json",
+            "hash": "e7a4a6e33ede6e676d1c0a5b8d24228f86aa2cabbee202285092464682fcc509",
+            "source_hash": "4e2840b2f62ec66e70bebf431c430d51c5eea82e24c5b0356bbb4bdc91d96ff2",
+            "config_hash": "510953cb296b67c4df219061c1c9b4c9ea17ff1aeb2a8af945027084bc79cfac",
+            "observed_at": "2026-11-28T00:05:02.208Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:42:03.095Z",
+      "updated_at": "2026-11-28T00:07:31.267Z",
+      "base_manifest": {
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "SPEC.md": "64804267db34894e86c4892d21579ab2c9624fceec37db7008e1483819ac444e",
+        "data/raw/loan_default.csv": "d6f205f63d59ddff91581d915e1a9057b96db9fc31c8874fd2520d9be80bea3e",
+        "data/splits/test.csv": "ea84ccbac11b74fab637545c348f8d551f088eafb68d003c09fb539051a93a00",
+        "data/splits/train.csv": "f8fc6e58233004e350d6445d9f735de03f88a0188ae50c649e2ff366eb4571a2",
+        "data/splits/val.csv": "3d93103782cf33a14917b658b7661ac176b68cadee560602e71e6a0fb1b4335d",
+        "loan_default/__init__.py": "25a05f7806d4bb2674c176580b1df9e5c5be590ef946aae57d604badb17f5595",
+        "loan_default/__pycache__/__init__.cpython-314.pyc": "3c7d6033df5402e4eaa4446428065325a75bf614fe37c1e43e4486adecf0df89",
+        "loan_default/__pycache__/data.cpython-314.pyc": "4d93e9463375759a44be0b7f031b016213e83bdd6155a2be4340119c9945e2fa",
+        "loan_default/data.py": "a2d034ba82d28ad8d3cd05ebba94129cc678f28614b7f873c0756ae408e0b9ca"
+      }
+    },
+    {
+      "id": "M3",
+      "outcome": "Validation metrics: precision, recall, average precision and Brier score computed and tabulated for both variants on the validation split",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "M2"
+      ],
+      "requirements": [
+        "FR-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "demo",
+          "kind": "command",
+          "command": "python -m loan_default.evaluate --split val --metrics precision recall average_precision brier",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M3-demo-1fdcbfbe-bf4e-4abb-8a99-9a8e8bcf977b.json",
+            "hash": "e13da4398788e0a5fdad97365dfdb37335d26c957082b1c685c896b081fb0c27",
+            "source_hash": "f48a050287b4044269bf4c92ee3027335f98c7bf7b8f98ae22f117181e15494b",
+            "config_hash": "6fb3f4b0e90eae1293cb571d7fb044eb69986b78a09250b0d0d9d1aa49618732",
+            "observed_at": "2026-11-28T00:10:02.891Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:42:04.458Z",
+      "updated_at": "2026-11-28T00:11:37.826Z",
+      "base_manifest": {
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "SPEC.md": "64804267db34894e86c4892d21579ab2c9624fceec37db7008e1483819ac444e",
+        "data/raw/loan_default.csv": "d6f205f63d59ddff91581d915e1a9057b96db9fc31c8874fd2520d9be80bea3e",
+        "data/splits/test.csv": "ea84ccbac11b74fab637545c348f8d551f088eafb68d003c09fb539051a93a00",
+        "data/splits/train.csv": "f8fc6e58233004e350d6445d9f735de03f88a0188ae50c649e2ff366eb4571a2",
+        "data/splits/val.csv": "3d93103782cf33a14917b658b7661ac176b68cadee560602e71e6a0fb1b4335d",
+        "loan_default/__init__.py": "25a05f7806d4bb2674c176580b1df9e5c5be590ef946aae57d604badb17f5595",
+        "loan_default/__pycache__/__init__.cpython-314.pyc": "3c7d6033df5402e4eaa4446428065325a75bf614fe37c1e43e4486adecf0df89",
+        "loan_default/__pycache__/data.cpython-314.pyc": "4d93e9463375759a44be0b7f031b016213e83bdd6155a2be4340119c9945e2fa",
+        "loan_default/__pycache__/train.cpython-314.pyc": "08dfc54674d3db6b52f0647851b19200e13bc05bf2b23d9d768f5c6ee37c80be",
+        "loan_default/data.py": "a2d034ba82d28ad8d3cd05ebba94129cc678f28614b7f873c0756ae408e0b9ca",
+        "loan_default/train.py": "8b43afa64bd7d278ebecc8ef3da1061c815ad95512cd02a8860ce7c478aa7db1",
+        "models/class-weighted.joblib": "7697893baed94f9e03a1a93cb0ca0b42857feb72e4aba9e3398fb776b01c8fc7",
+        "models/standard.joblib": "59205cb50f705e5b38288dffddea45e7268ead24b18b447f715f835b4bb6b4bc",
+        "runs/class-weighted.json": "f31e8392d46e84fc02eaa42a8f19647dabb0654fe0c57529f260b207e7e57e19",
+        "runs/standard.json": "d89f8a19e8b99debdaf95e0821e9f26ed160f0e5f8c031f47835ec8a4138f890"
+      }
+    },
+    {
+      "id": "M4",
+      "outcome": "Cost-optimal threshold: candidate thresholds swept on validation only, total expected cost computed with FP=2000 FN=50000, minimum-cost threshold selected",
+      "state": "done",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [],
+      "dependencies": [
+        "M3"
+      ],
+      "requirements": [
+        "FR-4",
+        "FR-5"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "M4-threshold-selection",
+          "actor": "credit-risk analyst",
+          "scope": "validation split only; test split never loaded",
+          "environment": "local machine, Python 3.14, sklearn 1.9.1, seed 42",
+          "duration": "under 60 seconds",
+          "observable": "printed table of candidate thresholds with FP count, FN count and total expected cost (FP=Rs 2,000, FN=Rs 50,000) plus one selected minimum-cost threshold",
+          "gate": "demo"
+        }
+      ],
+      "gates": [
+        {
+          "id": "demo",
+          "kind": "command",
+          "command": "python -m loan_default.threshold --split val --fp-cost 2000 --fn-cost 50000 --select",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M4-demo-5d562026-72d0-4f30-bfbc-a3843ecb0e6d.json",
+            "hash": "307a9e675a7a34910443e158ddf171cfab7d47dfe86bfd76584dea6db23fbc59",
+            "source_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+            "config_hash": "3ee2a1eca65cc90da077819460c90e19576a3c5111f8d4fc01c7a980f1c13675",
+            "observed_at": "2026-11-28T00:18:37.606Z"
+          }
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M4-independent-review-74ba5d1b-a4fe-433f-9fea-a97e0a8aa7eb.json",
+            "hash": "5d14d9eda57176119a9a9e050bc2f0ff2c1e4f96c1b20f36925aa351b533cf7d",
+            "source_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+            "config_hash": "3ee2a1eca65cc90da077819460c90e19576a3c5111f8d4fc01c7a980f1c13675",
+            "observed_at": "2026-11-28T00:20:41.481Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:42:05.811Z",
+      "updated_at": "2026-11-28T00:20:51.289Z",
+      "base_manifest": {
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "SPEC.md": "64804267db34894e86c4892d21579ab2c9624fceec37db7008e1483819ac444e",
+        "data/raw/loan_default.csv": "d6f205f63d59ddff91581d915e1a9057b96db9fc31c8874fd2520d9be80bea3e",
+        "data/splits/test.csv": "ea84ccbac11b74fab637545c348f8d551f088eafb68d003c09fb539051a93a00",
+        "data/splits/train.csv": "f8fc6e58233004e350d6445d9f735de03f88a0188ae50c649e2ff366eb4571a2",
+        "data/splits/val.csv": "3d93103782cf33a14917b658b7661ac176b68cadee560602e71e6a0fb1b4335d",
+        "loan_default/__init__.py": "25a05f7806d4bb2674c176580b1df9e5c5be590ef946aae57d604badb17f5595",
+        "loan_default/__pycache__/__init__.cpython-314.pyc": "3c7d6033df5402e4eaa4446428065325a75bf614fe37c1e43e4486adecf0df89",
+        "loan_default/__pycache__/data.cpython-314.pyc": "4d93e9463375759a44be0b7f031b016213e83bdd6155a2be4340119c9945e2fa",
+        "loan_default/__pycache__/evaluate.cpython-314.pyc": "e6feb567d748fb41431cef0ecf04bf16a9a4fd74538aa582effdbae4f2ec87c8",
+        "loan_default/__pycache__/train.cpython-314.pyc": "08dfc54674d3db6b52f0647851b19200e13bc05bf2b23d9d768f5c6ee37c80be",
+        "loan_default/data.py": "a2d034ba82d28ad8d3cd05ebba94129cc678f28614b7f873c0756ae408e0b9ca",
+        "loan_default/evaluate.py": "da3bd50245e4937f392a380edbadcff0340d031ac7b5a52c7b2c1c9a6938560f",
+        "loan_default/train.py": "8b43afa64bd7d278ebecc8ef3da1061c815ad95512cd02a8860ce7c478aa7db1",
+        "models/class-weighted.joblib": "7697893baed94f9e03a1a93cb0ca0b42857feb72e4aba9e3398fb776b01c8fc7",
+        "models/standard.joblib": "59205cb50f705e5b38288dffddea45e7268ead24b18b447f715f835b4bb6b4bc",
+        "reports/val_metrics.json": "609c9bfcd0757ff46d386c43c9a013663e8e07f0cb664183e83469d498168567",
+        "runs/class-weighted.json": "f31e8392d46e84fc02eaa42a8f19647dabb0654fe0c57529f260b207e7e57e19",
+        "runs/standard.json": "d89f8a19e8b99debdaf95e0821e9f26ed160f0e5f8c031f47835ec8a4138f890"
+      }
+    },
+    {
+      "id": "M5",
+      "outcome": "Calibration report: probability calibration evaluated and reported separately from discrimination, comparing standard vs class-weighted calibration",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [],
+      "dependencies": [
+        "M2"
+      ],
+      "requirements": [
+        "FR-6",
+        "AC-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "demo",
+          "kind": "command",
+          "command": "python -m loan_default.calibration --split val --report reports/calibration.md",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M5-demo-8ed3204a-0baf-498c-a384-9a0f95776c49.json",
+            "hash": "08a843e5e1effda520bdd6050de46d14ed26337f7d51c61cef78970d28805ba5",
+            "source_hash": "8cbfbce31e8eff1a8dfa70a81b98a05956c616646cb72071d351058724fba506",
+            "config_hash": "084c81a20b570159370cb282f43aee0a740e52efed1ec9f035221f987cd97426",
+            "observed_at": "2026-11-28T00:54:16.632Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:42:07.197Z",
+      "updated_at": "2026-11-28T00:56:19.896Z",
+      "base_manifest": {
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "SPEC.md": "64804267db34894e86c4892d21579ab2c9624fceec37db7008e1483819ac444e",
+        "data/raw/loan_default.csv": "d6f205f63d59ddff91581d915e1a9057b96db9fc31c8874fd2520d9be80bea3e",
+        "data/splits/test.csv": "ea84ccbac11b74fab637545c348f8d551f088eafb68d003c09fb539051a93a00",
+        "data/splits/train.csv": "f8fc6e58233004e350d6445d9f735de03f88a0188ae50c649e2ff366eb4571a2",
+        "data/splits/val.csv": "3d93103782cf33a14917b658b7661ac176b68cadee560602e71e6a0fb1b4335d",
+        "loan_default/__init__.py": "25a05f7806d4bb2674c176580b1df9e5c5be590ef946aae57d604badb17f5595",
+        "loan_default/__pycache__/__init__.cpython-314.pyc": "3c7d6033df5402e4eaa4446428065325a75bf614fe37c1e43e4486adecf0df89",
+        "loan_default/__pycache__/data.cpython-314.pyc": "4d93e9463375759a44be0b7f031b016213e83bdd6155a2be4340119c9945e2fa",
+        "loan_default/__pycache__/evaluate.cpython-314.pyc": "e6feb567d748fb41431cef0ecf04bf16a9a4fd74538aa582effdbae4f2ec87c8",
+        "loan_default/__pycache__/threshold.cpython-314.pyc": "ebac8f2ca57293a6116996fe59288c29140bdf2418ef64ab116ae1b23839eea6",
+        "loan_default/__pycache__/train.cpython-314.pyc": "08dfc54674d3db6b52f0647851b19200e13bc05bf2b23d9d768f5c6ee37c80be",
+        "loan_default/data.py": "a2d034ba82d28ad8d3cd05ebba94129cc678f28614b7f873c0756ae408e0b9ca",
+        "loan_default/evaluate.py": "da3bd50245e4937f392a380edbadcff0340d031ac7b5a52c7b2c1c9a6938560f",
+        "loan_default/threshold.py": "d7de5fe13d2bff5232f97ecfb34fc7c79f6c76a3bcb50d61e88aeca1269f29ee",
+        "loan_default/train.py": "8b43afa64bd7d278ebecc8ef3da1061c815ad95512cd02a8860ce7c478aa7db1",
+        "models/class-weighted.joblib": "7697893baed94f9e03a1a93cb0ca0b42857feb72e4aba9e3398fb776b01c8fc7",
+        "models/standard.joblib": "59205cb50f705e5b38288dffddea45e7268ead24b18b447f715f835b4bb6b4bc",
+        "reports/threshold_selection.json": "aa0b32535d42f5ba46c344ede2e4625bd647f5e80dc3b1fedf608d10a2eb5dad",
+        "reports/val_metrics.json": "609c9bfcd0757ff46d386c43c9a013663e8e07f0cb664183e83469d498168567",
+        "runs/class-weighted.json": "f31e8392d46e84fc02eaa42a8f19647dabb0654fe0c57529f260b207e7e57e19",
+        "runs/standard.json": "d89f8a19e8b99debdaf95e0821e9f26ed160f0e5f8c031f47835ec8a4138f890"
+      }
+    },
+    {
+      "id": "M6",
+      "outcome": "Final deliverable: one command runs the whole pipeline offline, emits the comparison table and threshold recommendation, proves threshold was chosen on validation (never test), and reproduces identical metrics on rerun",
+      "state": "done",
+      "risk": "medium",
+      "owner": null,
+      "review": "model",
+      "scope": [],
+      "dependencies": [
+        "M4",
+        "M5"
+      ],
+      "requirements": [
+        "FR-7",
+        "AC-1",
+        "AC-3",
+        "NFR-3",
+        "NFR-4"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "M6-final-report",
+          "actor": "credit-risk analyst",
+          "scope": "whole pipeline offline: prepare, train, evaluate, threshold, calibration, report",
+          "environment": "local machine, Python 3.14, sklearn 1.9.1, seed 42",
+          "duration": "under 5 minutes unattended",
+          "observable": "reports/report.md with the standard-vs-class-weighted comparison table across thresholds, a recommended threshold, proof selection used validation only, and identical metrics when rerun with the same seed",
+          "gate": "demo"
+        }
+      ],
+      "gates": [
+        {
+          "id": "demo",
+          "kind": "command",
+          "command": "python -m loan_default.report --all --verify-seed",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M6-demo-a237bf50-2bec-4e0e-816e-59b7aa87fc5f.json",
+            "hash": "fe3a7f556a53a6f8bb576f84154c4107fcaf74d18279d2cd23a4a975d2568988",
+            "source_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+            "config_hash": "958284c3fa654749b6eb37c3ff625f0f25970ae36d30a7b1bc79abdc8c163591",
+            "observed_at": "2026-11-28T01:04:26.095Z"
+          }
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/M6-independent-review-19032bc7-bde8-4afe-b31f-1b06720fc846.json",
+            "hash": "ee99bd54b0d14261bc2a8d363cc970cb3e8b6be84f0cb681c743149398192a62",
+            "source_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+            "config_hash": "958284c3fa654749b6eb37c3ff625f0f25970ae36d30a7b1bc79abdc8c163591",
+            "observed_at": "2026-11-28T01:06:52.371Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-11-26T23:42:08.547Z",
+      "updated_at": "2026-11-28T01:06:55.324Z",
+      "base_manifest": {
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "SPEC.md": "64804267db34894e86c4892d21579ab2c9624fceec37db7008e1483819ac444e",
+        "data/raw/loan_default.csv": "d6f205f63d59ddff91581d915e1a9057b96db9fc31c8874fd2520d9be80bea3e",
+        "data/splits/test.csv": "ea84ccbac11b74fab637545c348f8d551f088eafb68d003c09fb539051a93a00",
+        "data/splits/train.csv": "f8fc6e58233004e350d6445d9f735de03f88a0188ae50c649e2ff366eb4571a2",
+        "data/splits/val.csv": "3d93103782cf33a14917b658b7661ac176b68cadee560602e71e6a0fb1b4335d",
+        "loan_default/__init__.py": "25a05f7806d4bb2674c176580b1df9e5c5be590ef946aae57d604badb17f5595",
+        "loan_default/__pycache__/__init__.cpython-314.pyc": "3c7d6033df5402e4eaa4446428065325a75bf614fe37c1e43e4486adecf0df89",
+        "loan_default/__pycache__/calibration.cpython-314.pyc": "eed8642f6417db4f367e062c9823b9d1b8c91a156ab5f40cc83857f95a9844a4",
+        "loan_default/__pycache__/data.cpython-314.pyc": "4d93e9463375759a44be0b7f031b016213e83bdd6155a2be4340119c9945e2fa",
+        "loan_default/__pycache__/evaluate.cpython-314.pyc": "e6feb567d748fb41431cef0ecf04bf16a9a4fd74538aa582effdbae4f2ec87c8",
+        "loan_default/__pycache__/threshold.cpython-314.pyc": "ebac8f2ca57293a6116996fe59288c29140bdf2418ef64ab116ae1b23839eea6",
+        "loan_default/__pycache__/train.cpython-314.pyc": "08dfc54674d3db6b52f0647851b19200e13bc05bf2b23d9d768f5c6ee37c80be",
+        "loan_default/calibration.py": "99f8d19d710d912050cb813c130490ce12831ef0fcf1bf2b17dc924c7c71a080",
+        "loan_default/data.py": "a2d034ba82d28ad8d3cd05ebba94129cc678f28614b7f873c0756ae408e0b9ca",
+        "loan_default/evaluate.py": "da3bd50245e4937f392a380edbadcff0340d031ac7b5a52c7b2c1c9a6938560f",
+        "loan_default/threshold.py": "d7de5fe13d2bff5232f97ecfb34fc7c79f6c76a3bcb50d61e88aeca1269f29ee",
+        "loan_default/train.py": "8b43afa64bd7d278ebecc8ef3da1061c815ad95512cd02a8860ce7c478aa7db1",
+        "models/class-weighted.joblib": "7697893baed94f9e03a1a93cb0ca0b42857feb72e4aba9e3398fb776b01c8fc7",
+        "models/standard.joblib": "59205cb50f705e5b38288dffddea45e7268ead24b18b447f715f835b4bb6b4bc",
+        "reports/calibration.json": "788c7dc72fec6f7f9e1a825c55abe04f7ea32f03ded19d7ea2c1e47b5c45069e",
+        "reports/calibration.md": "5ddec5a608f0efadc25acf328c37763882c27a9c792840a5e8752e39821f455b",
+        "reports/threshold_selection.json": "aa0b32535d42f5ba46c344ede2e4625bd647f5e80dc3b1fedf608d10a2eb5dad",
+        "reports/val_metrics.json": "609c9bfcd0757ff46d386c43c9a013663e8e07f0cb664183e83469d498168567",
+        "runs/class-weighted.json": "f31e8392d46e84fc02eaa42a8f19647dabb0654fe0c57529f260b207e7e57e19",
+        "runs/standard.json": "d89f8a19e8b99debdaf95e0821e9f26ed160f0e5f8c031f47835ec8a4138f890"
+      }
+    }
+  ],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [
+    {
+      "id": "74ba5d1b-a4fe-433f-9fea-a97e0a8aa7eb",
+      "at": "2026-11-28T00:20:41.481Z",
+      "action": "approve",
+      "task": "M4",
+      "human": null,
+      "reason": "L4 verifier session independently recomputed all 99 grid points per variant (exact match), audit-traced file opens (val only), confirmed refusals exit 3/4 and that 0.5 won class-weighted purely on cost",
+      "revision": null,
+      "reviewer": "ses_de07f6fedffeIqsvZ9sSyOd2Nc",
+      "scope": "full M4: demo gate, independent 99-point cost sweep recompute, test-split leak audit, cost-matrix and test refusals",
+      "open": []
+    },
+    {
+      "id": "19032bc7-bde8-4afe-b31f-1b06720fc846",
+      "at": "2026-11-28T01:06:52.371Z",
+      "action": "approve",
+      "task": "M6",
+      "human": null,
+      "reason": "L4 verifier independently recomputed threshold sweep and metrics, matched sha256 fingerprint b092593d across runs, confirmed zero network imports and 4.2s unattended execution",
+      "revision": null,
+      "reviewer": "ses_de054cb00ffesdjd3vJANSdfyp",
+      "scope": "full M6: one-command pipeline, comparison table + recommendation recompute, AC-3 fingerprint across runs, NFR-3 AST network scan, NFR-4 unattended run, cross-artifact consistency",
+      "open": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": "c2acf53d-e35a-4692-bca0-2cf9703278b2",
+      "task": "M1",
+      "kind": "gate",
+      "command": "python -m loan_default.data prepare --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 54772,
+      "child_pid": 26720,
+      "started_at": "2026-11-27T00:01:00.914Z",
+      "status": "passed",
+      "before_hash": "8e1c0531ce8dc8c21e611174c5c2daf2132719caececbbe4dcacc02f55ac65b8",
+      "config_hash": "fc9ec43c7abb547f8943cb6672132afcaf41af758529ed69c9750ff5e47a77ed",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-27T00:01:03.323Z"
+    },
+    {
+      "id": "e1cbc029-fb47-4d29-8dfe-5f2ade833c53",
+      "task": "M1",
+      "kind": "gate",
+      "command": "python -m loan_default.data prepare --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 48156,
+      "child_pid": 24152,
+      "started_at": "2026-11-27T00:55:31.569Z",
+      "status": "passed",
+      "before_hash": "cb545d701e507e22d4f7d5c25e21e778fca3a9944dc59bc16b48fe3b5323e9fb",
+      "config_hash": "fc9ec43c7abb547f8943cb6672132afcaf41af758529ed69c9750ff5e47a77ed",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-27T00:55:34.452Z"
+    },
+    {
+      "id": "8eda9fff-ddb6-491c-b78b-aa895ac6e7d0",
+      "task": "M1",
+      "kind": "gate",
+      "command": "python -m loan_default.data prepare --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 31008,
+      "child_pid": 45592,
+      "started_at": "2026-11-27T00:56:08.233Z",
+      "status": "failed",
+      "before_hash": "373bad17bd8cef55ccccbf628c72324e0bb2f3dc75d7adea06b9a343e852e3a4",
+      "config_hash": "fc9ec43c7abb547f8943cb6672132afcaf41af758529ed69c9750ff5e47a77ed",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "source-mutated",
+      "ended_at": "2026-11-27T00:56:10.628Z"
+    },
+    {
+      "id": "3f4c1b5a-74e8-41bc-87e1-314d110b2f88",
+      "task": "M1",
+      "kind": "gate",
+      "command": "python -m loan_default.data prepare --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 14816,
+      "child_pid": 28196,
+      "started_at": "2026-11-27T23:52:04.579Z",
+      "status": "passed",
+      "before_hash": "a3abfde473240c7138dcc3099104107bba9569f9cb47d36f0370cbb1aa2f296d",
+      "config_hash": "fc9ec43c7abb547f8943cb6672132afcaf41af758529ed69c9750ff5e47a77ed",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-27T23:52:08.988Z"
+    },
+    {
+      "id": "976cb64d-d552-4ea0-a3e7-221e07fda07b",
+      "task": "M2",
+      "kind": "gate",
+      "command": "python -m loan_default.train --variants standard class-weighted --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 28280,
+      "child_pid": 18304,
+      "started_at": "2026-11-27T23:53:57.940Z",
+      "status": "failed",
+      "before_hash": "4e2840b2f62ec66e70bebf431c430d51c5eea82e24c5b0356bbb4bdc91d96ff2",
+      "config_hash": "510953cb296b67c4df219061c1c9b4c9ea17ff1aeb2a8af945027084bc79cfac",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "state-unavailable",
+      "ended_at": "2026-11-27T23:53:58.653Z"
+    },
+    {
+      "id": "f33f86c4-3965-4cb3-893f-41e858b338b7",
+      "task": "M2",
+      "kind": "gate",
+      "command": "python -m loan_default.train --variants standard class-weighted --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 18404,
+      "child_pid": 16408,
+      "started_at": "2026-11-27T23:57:32.324Z",
+      "status": "passed",
+      "before_hash": "4e2840b2f62ec66e70bebf431c430d51c5eea82e24c5b0356bbb4bdc91d96ff2",
+      "config_hash": "510953cb296b67c4df219061c1c9b4c9ea17ff1aeb2a8af945027084bc79cfac",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-27T23:57:35.291Z"
+    },
+    {
+      "id": "e13ee90d-9bfc-4df7-bee3-101069321f8d",
+      "task": "M2",
+      "kind": "gate",
+      "command": "python -m loan_default.train --variants standard class-weighted --seed 42",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 1908,
+      "child_pid": 42208,
+      "started_at": "2026-11-28T00:04:59.321Z",
+      "status": "passed",
+      "before_hash": "4e2840b2f62ec66e70bebf431c430d51c5eea82e24c5b0356bbb4bdc91d96ff2",
+      "config_hash": "510953cb296b67c4df219061c1c9b4c9ea17ff1aeb2a8af945027084bc79cfac",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:05:02.208Z"
+    },
+    {
+      "id": "945a785c-4a6d-43a3-8c20-cb7c971f4ebf",
+      "task": "M3",
+      "kind": "gate",
+      "command": "python -m loan_default.evaluate --split val --metrics precision recall average_precision brier",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 32272,
+      "child_pid": 3736,
+      "started_at": "2026-11-28T00:08:28.646Z",
+      "status": "passed",
+      "before_hash": "f48a050287b4044269bf4c92ee3027335f98c7bf7b8f98ae22f117181e15494b",
+      "config_hash": "6fb3f4b0e90eae1293cb571d7fb044eb69986b78a09250b0d0d9d1aa49618732",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:08:31.524Z"
+    },
+    {
+      "id": "1fdcbfbe-bf4e-4abb-8a99-9a8e8bcf977b",
+      "task": "M3",
+      "kind": "gate",
+      "command": "python -m loan_default.evaluate --split val --metrics precision recall average_precision brier",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 35660,
+      "child_pid": 20460,
+      "started_at": "2026-11-28T00:10:00.121Z",
+      "status": "passed",
+      "before_hash": "f48a050287b4044269bf4c92ee3027335f98c7bf7b8f98ae22f117181e15494b",
+      "config_hash": "6fb3f4b0e90eae1293cb571d7fb044eb69986b78a09250b0d0d9d1aa49618732",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:10:02.891Z"
+    },
+    {
+      "id": "fa51b58e-83ec-4b44-b857-02295e9a3203",
+      "task": "M4",
+      "kind": "gate",
+      "command": "python -m loan_default.threshold --split val --fp-cost 2000 --fn-cost 50000 --select",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 18940,
+      "child_pid": 22036,
+      "started_at": "2026-11-28T00:13:32.147Z",
+      "status": "passed",
+      "before_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+      "config_hash": "3ee2a1eca65cc90da077819460c90e19576a3c5111f8d4fc01c7a980f1c13675",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:13:35.221Z"
+    },
+    {
+      "id": "5d562026-72d0-4f30-bfbc-a3843ecb0e6d",
+      "task": "M4",
+      "kind": "gate",
+      "command": "python -m loan_default.threshold --split val --fp-cost 2000 --fn-cost 50000 --select",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 50608,
+      "child_pid": 35680,
+      "started_at": "2026-11-28T00:18:34.299Z",
+      "status": "passed",
+      "before_hash": "a84133717eba718ddfc84ff90b9906939d5b298b2e9b8c9d1344de58797feea9",
+      "config_hash": "3ee2a1eca65cc90da077819460c90e19576a3c5111f8d4fc01c7a980f1c13675",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:18:37.606Z"
+    },
+    {
+      "id": "e5888eca-d600-48ff-9bca-09616a755152",
+      "task": "M5",
+      "kind": "gate",
+      "command": "python -m loan_default.calibration --split val --report reports/calibration.md",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 30188,
+      "child_pid": 17552,
+      "started_at": "2026-11-28T00:21:55.830Z",
+      "status": "passed",
+      "before_hash": "ddfdaa469fbc61fe8b81d1cf6e9aec9005f3951a334da62f608d5a4d1760b597",
+      "config_hash": "084c81a20b570159370cb282f43aee0a740e52efed1ec9f035221f987cd97426",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:21:58.921Z"
+    },
+    {
+      "id": "a890fb69-72f3-4a4a-a8cd-124aa6ccc9bf",
+      "task": "M5",
+      "kind": "gate",
+      "command": "python -m loan_default.calibration --split val --report reports/calibration.md",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 20104,
+      "child_pid": 36344,
+      "started_at": "2026-11-28T00:24:11.976Z",
+      "status": "passed",
+      "before_hash": "ddfdaa469fbc61fe8b81d1cf6e9aec9005f3951a334da62f608d5a4d1760b597",
+      "config_hash": "084c81a20b570159370cb282f43aee0a740e52efed1ec9f035221f987cd97426",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:24:15.368Z"
+    },
+    {
+      "id": "52b21289-32d6-4711-a59d-df47fcdc9d52",
+      "task": "M5",
+      "kind": "gate",
+      "command": "python -m loan_default.calibration --split val --report reports/calibration.md",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 49068,
+      "child_pid": 39308,
+      "started_at": "2026-11-28T00:53:38.317Z",
+      "status": "passed",
+      "before_hash": "8cbfbce31e8eff1a8dfa70a81b98a05956c616646cb72071d351058724fba506",
+      "config_hash": "084c81a20b570159370cb282f43aee0a740e52efed1ec9f035221f987cd97426",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:53:41.262Z"
+    },
+    {
+      "id": "8ed3204a-0baf-498c-a384-9a0f95776c49",
+      "task": "M5",
+      "kind": "gate",
+      "command": "python -m loan_default.calibration --split val --report reports/calibration.md",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 29392,
+      "child_pid": 44452,
+      "started_at": "2026-11-28T00:54:13.293Z",
+      "status": "passed",
+      "before_hash": "8cbfbce31e8eff1a8dfa70a81b98a05956c616646cb72071d351058724fba506",
+      "config_hash": "084c81a20b570159370cb282f43aee0a740e52efed1ec9f035221f987cd97426",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T00:54:16.632Z"
+    },
+    {
+      "id": "725e051b-ae2e-4b6d-84cc-79a0e36316e1",
+      "task": "M6",
+      "kind": "gate",
+      "command": "python -m loan_default.report --all --verify-seed",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 33820,
+      "child_pid": 21492,
+      "started_at": "2026-11-28T01:00:04.851Z",
+      "status": "passed",
+      "before_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+      "config_hash": "958284c3fa654749b6eb37c3ff625f0f25970ae36d30a7b1bc79abdc8c163591",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T01:00:08.799Z"
+    },
+    {
+      "id": "a237bf50-2bec-4e0e-816e-59b7aa87fc5f",
+      "task": "M6",
+      "kind": "gate",
+      "command": "python -m loan_default.report --all --verify-seed",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 18172,
+      "child_pid": 5296,
+      "started_at": "2026-11-28T01:04:21.505Z",
+      "status": "passed",
+      "before_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+      "config_hash": "958284c3fa654749b6eb37c3ff625f0f25970ae36d30a7b1bc79abdc8c163591",
+      "environment": {
+        "node": "v24.20.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-11-28T01:04:26.095Z"
+    }
+  ],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": null,
+  "checkpoint": {
+    "at": "2026-11-28T01:08:20.904Z",
+    "revision": {
+      "commit": null,
+      "dirty": null,
+      "source_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a"
+    },
+    "active_task": null,
+    "next_action": "Review completed work and choose the next bounded outcome."
+  },
+  "legacy": null
+}

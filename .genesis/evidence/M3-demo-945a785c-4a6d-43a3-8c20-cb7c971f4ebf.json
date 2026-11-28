@@ -1,0 +1,30 @@
+{
+  "task": "M3",
+  "gate": "demo",
+  "kind": "command",
+  "attempt": "945a785c-4a6d-43a3-8c20-cb7c971f4ebf",
+  "command": "python -m loan_default.evaluate --split val --metrics precision recall average_precision brier",
+  "started_at": "2026-11-28T00:08:28.646Z",
+  "observed_at": "2026-11-28T00:08:31.524Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "variant                    precision              recall   average_precision               brier\r\nstandard                         0.5            0.131148            0.295888            0.024734\r\nclass-weighted               0.12769            0.729508            0.294373            0.126883\r\nsplit=val rows=4000 positives=122 threshold_for_precision_recall=0.5\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "f48a050287b4044269bf4c92ee3027335f98c7bf7b8f98ae22f117181e15494b",
+  "before_hash": "f48a050287b4044269bf4c92ee3027335f98c7bf7b8f98ae22f117181e15494b",
+  "config_hash": "6fb3f4b0e90eae1293cb571d7fb044eb69986b78a09250b0d0d9d1aa49618732",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "4b6a18742b107fa6327e615f9319fa36190bc379515766ef7c123763067566d5"
+}

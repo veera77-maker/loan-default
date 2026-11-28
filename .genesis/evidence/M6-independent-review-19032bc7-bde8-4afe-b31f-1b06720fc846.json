@@ -1,0 +1,15 @@
+{
+  "task": "M6",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "19032bc7-bde8-4afe-b31f-1b06720fc846",
+  "reviewer": "ses_de054cb00ffesdjd3vJANSdfyp",
+  "scope": "full M6: one-command pipeline, comparison table + recommendation recompute, AC-3 fingerprint across runs, NFR-3 AST network scan, NFR-4 unattended run, cross-artifact consistency",
+  "open": [],
+  "reason": "L4 verifier independently recomputed threshold sweep and metrics, matched sha256 fingerprint b092593d across runs, confirmed zero network imports and 4.2s unattended execution",
+  "observed_at": "2026-11-28T01:06:52.371Z",
+  "source_hash": "881cf0662fb266800d83a1b0936b0ec92e61908f9313a0596865bbf853beea7a",
+  "config_hash": "958284c3fa654749b6eb37c3ff625f0f25970ae36d30a7b1bc79abdc8c163591",
+  "reviewed_proofs": "4717272be4c14348335165d0e8807861ab82ddf207238e0bf55758300ddd31b1",
+  "hash": "ee99bd54b0d14261bc2a8d363cc970cb3e8b6be84f0cb681c743149398192a62"
+}

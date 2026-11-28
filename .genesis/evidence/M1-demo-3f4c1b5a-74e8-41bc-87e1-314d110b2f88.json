@@ -1,0 +1,30 @@
+{
+  "task": "M1",
+  "gate": "demo",
+  "kind": "command",
+  "attempt": "3f4c1b5a-74e8-41bc-87e1-314d110b2f88",
+  "command": "python -m loan_default.data prepare --seed 42",
+  "started_at": "2026-11-27T23:52:04.579Z",
+  "observed_at": "2026-11-27T23:52:08.988Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "seed=42 total=20000 default_rate=0.0304\r\ntrain: rows=12000 default_rate=0.0304\r\nval: rows=4000 default_rate=0.0305\r\ntest: rows=4000 default_rate=0.0302\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": null,
+    "dirty": null
+  },
+  "source_hash": "a3abfde473240c7138dcc3099104107bba9569f9cb47d36f0370cbb1aa2f296d",
+  "before_hash": "a3abfde473240c7138dcc3099104107bba9569f9cb47d36f0370cbb1aa2f296d",
+  "config_hash": "fc9ec43c7abb547f8943cb6672132afcaf41af758529ed69c9750ff5e47a77ed",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "be5937c8de040d7ca69b53ba03443c0ee4ab00bcb7cbdf94a3088e89e298cc18"
+}

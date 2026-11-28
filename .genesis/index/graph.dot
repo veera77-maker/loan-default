@@ -1,0 +1,12 @@
+digraph genesis {
+  rankdir=LR;
+  node [shape=box,fontname="system-ui"];
+  "file:loan_default/__init__.py" [label="loan_default/__init__.py",class="file"];
+  "file:loan_default/calibration.py" [label="loan_default/calibration.py",class="file"];
+  "file:loan_default/data.py" [label="loan_default/data.py",class="file"];
+  "file:loan_default/evaluate.py" [label="loan_default/evaluate.py",class="file"];
+  "file:loan_default/report.py" [label="loan_default/report.py",class="file"];
+  "file:loan_default/threshold.py" [label="loan_default/threshold.py",class="file"];
+  "file:loan_default/train.py" [label="loan_default/train.py",class="file"];
+
+}
